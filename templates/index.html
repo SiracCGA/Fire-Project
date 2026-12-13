@@ -27,28 +27,21 @@
         <div class="left-side">
             <div class="log-panel">
                 <div class="log-scroll">
-                    <div class="log-item info">[12:45:12] Sistem başarıyla başlatıldı.</div>
-                    <div class="log-item warning">[12:45:15] Sensör verisi gecikmeli geliyor...</div>
-                    <div class="log-item error">[12:46:02] BAĞLANTI KESİLDİ! Yeniden deneniyor...</div>
                 </div>
             </div>
             <div class="connection-panel">
     
                 <div class="panel-row">
                     <span class="device-name">ESP32-1:</span>
-                    <span class="status-text">BAĞLI DEĞİL</span>
+                    <span class="status-text">BAĞLI</span>
                 </div>
                 <div class="panel-row">
                     <span class="device-name">ESP32-2:</span>
-                    <span class="status-text">BAĞLI DEĞİL</span>
+                    <span class="status-text">BAĞLI</span>
                 </div>
                 <div class="panel-row">
                     <span class="device-name">ESP32-3:</span>
-                    <span class="status-text">BAĞLI DEĞİL</span>
-                </div>
-                <div class="panel-row">
-                    <span class="device-name">ESP32-4:</span>
-                    <span class="status-text">BAĞLI DEĞİL</span>
+                    <span class="status-text">BAĞLI</span>
                 </div>
             </div>
             <div class="stats-panel">
@@ -116,13 +109,6 @@
                     </div>
                 </div>
 
-                <div class="climate-box">
-                    <span class="climate-label">NEM</span>
-                    <div class="climate-display humidity-color">
-                        <span id="humidityValue">0</span><span class="unit">%</span>
-                    </div>
-                </div>
-
                 <div class="climate-box" id="gasCard">
                     <span class="climate-label">GAZ DURUMU</span>
                     <div class="gas-status-container">
@@ -131,29 +117,11 @@
                     </div>
                 </div>
             </div>
-            
-            <div class="ir-panel">
-                <div class="ir-box">
-                    <span class="ir-label">IR 1</span>
-                    <div class="ir-led" id="ir1"></div>
-                </div>
-
-                <div class="ir-box">
-                    <span class="ir-label">IR 2</span>
-                    <div class="ir-led" id="ir2"></div>
-                </div>
-
-                <div class="ir-box">
-                    <span class="ir-label">IR 3</span>
-                    <div class="ir-led" id="ir3"></div>
-                </div>
-            </div>
 
             <div class="alarm-panel">
                 <div class="alarm-header">ALGILANAN VERİLER & İHBARLAR</div>
                 
                 <div class="alarm-body" id="alarmLogBody">
-                    <div class="alarm-line">> Yüksek sıcaklık uyarısı</div>
                 </div>
                 
                 <div class="alarm-footer">

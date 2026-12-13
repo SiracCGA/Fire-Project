@@ -42,7 +42,6 @@ document.addEventListener('DOMContentLoaded', () => {
         statusActive: document.querySelector('.status-active'),
 
         temp: $('tempValue'),
-        humidity: $('humidityValue'),
         gasCard: $('gasCard'),
         gasText: $('gasText'),
         ir: [$('ir1'), $('ir2'), $('ir3')],
@@ -88,7 +87,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     /* ===== 3. ARAYÜZ GÜNCELLEYİCİLER ===== */
     function sicaklikGuncelle(v) { yaz(el.temp, Number(v).toFixed(1)); }
-    function nemGuncelle(v)      { yaz(el.humidity, Math.round(v)); }
 
     function gazGuncelle(var_mi) {
         if (!el.gasCard) return;
@@ -215,7 +213,6 @@ document.addEventListener('DOMContentLoaded', () => {
     // Python'dan gelen mesaj, birden fazla alan içerebilir.
     function mesajIsle(m) {
         if (m.temp !== undefined)     sicaklikGuncelle(m.temp);
-        if (m.humidity !== undefined) nemGuncelle(m.humidity);
         if (m.gas !== undefined)      gazGuncelle(m.gas);
         if (m.ir !== undefined)       irGuncelle(m.ir);
         if (m.esp !== undefined)      espGuncelle(m.esp);

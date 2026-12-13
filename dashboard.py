@@ -45,10 +45,9 @@ sonuclar = {}
 # ESP32 / sensör / ai kodun bu sözlüğü güncellesin.
 durum = {
     "temp": 0,
-    "humidity": 0,
     "gas": False,
     "ir": [0, 0, 0],
-    "esp": [False, False, False, False],
+    "esp": [True, True, True, True],
     "angle": 0,
     "radar": [],            # kırmızı yanacak bölgeler, örn. [60] ya da [60, 180]
     "fps": [0.0],
@@ -76,6 +75,17 @@ def log(seviye, metin):
 
 def algilama(metin):
     _olay_ekle({"detection": metin})
+
+
+def gaz_kontrol(deger):
+    """Gaz sensörü durumunu günceller ve yeni algılamayı dashboard'a bildirir."""
+    gaz_var = bool(deger)
+    onceki_durum = durum["gas"]
+    durum["gas"] = gaz_var
+
+    if gaz_var and not onceki_durum:
+        algilama("Gaz algılandı!")
+
 
 flag = False
 donus = None

@@ -183,3 +183,5 @@ class Main:
                     pass
 
             self.output_queue.put(frame_to_process)
+            
+            time.sleep(0.02)
