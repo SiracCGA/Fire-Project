@@ -1,9 +1,11 @@
 """====Ayarlar:===="""
-confidence = 0.15
+confidence = 0.05
 frame_skip = 2
 show_fps = True
 camera = "/dev/video2"
 debug = False
+port = "/dev/ttyACM0"
+ser_conn = True
 """================"""
 
 import dashboard
@@ -25,7 +27,8 @@ app = Flask(__name__)
 app.register_blueprint(dashboard.bp)
 cvaim = cvai.Main(model, confidence, frame_skip, 320, "cuda", camera, "Fire", (0,0,255), show_fps, (255,0,0), (0,255,0), True)
 
-m_esp = serial.Serial(port="/dev/ttyACM0", baudrate=115200, timeout=1)
+if ser_conn:
+    m_esp = serial.Serial(port=port, baudrate=115200, timeout=1)
 
 @app.route("/video")
 def video():
@@ -161,7 +164,7 @@ def detect_th():
 
 
 def serial_th():
-    while cvaim.running:
+    while cvaim.running and ser_conn:
         data = m_esp.readline().decode("utf-8").strip()
         if not data:
             continue
