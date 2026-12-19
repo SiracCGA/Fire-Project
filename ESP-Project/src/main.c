@@ -182,7 +182,11 @@ static esp_err_t init_camera(void)
     }
 
     sensor_t *sensor = esp_camera_sensor_get();
-    if (sensor == NULL || sensor->set_vflip == NULL || sensor->set_vflip(sensor, 1) != 0) {
+    if (sensor == NULL ||
+        sensor->set_vflip == NULL ||
+        sensor->set_hmirror == NULL ||
+        sensor->set_vflip(sensor, 1) != 0 ||
+        sensor->set_hmirror(sensor, 1) != 0) {
         esp_camera_deinit();
         return ESP_FAIL;
     }
