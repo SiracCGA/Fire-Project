@@ -20,7 +20,7 @@ import cmd
 from ultralytics import YOLO
 from collections import deque
 
-#model = YOLO("models/best_int8_openvino_model")
+#model = YOLO("models/new/best_openvino_model")
 model = YOLO("models/new/best.pt")
 
 app = Flask(__name__)
