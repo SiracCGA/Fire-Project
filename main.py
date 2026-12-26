@@ -1,19 +1,20 @@
 """========Ayarlar:========"""
 
 """Kamera ayarları"""
-camera = 0#"/dev/video2"
+camera = "/dev/video2"
 cam_width = 640
 cam_height = 480
 
 """Model ayarları"""
 imgsz = 640
-confidence = 0.5
+confidence = 0.3
 frame_skip = 2
-device = "cuda" #cuda | cpu
+device = "cpu" #cuda | cpu
 
 """ESP32 ayarları"""
-port = "/dev/ttyACM0"
-ser_conn = False
+port = "/dev/ttyACM1"
+ser_conn = True
+gaz_sinir = 100
 
 """Debug ayarları"""
 debug = False
@@ -193,9 +194,10 @@ def detect_th():
 
         time.sleep(0.02)
 
-
+old_val = 0
 
 def serial_th():
+    global old_val
     time.sleep(2)  # ESP32'nin başlatılmasını bekle
     while cvaim.running and ser_conn:
         data = m_esp.readline().decode("utf-8").strip()
@@ -208,15 +210,19 @@ def serial_th():
             dashboard.log("warning", f"{data}")
             continue
 
-        if gas not in (0, 1):
-            if debug:
-                logging.warning("Geçersiz gaz sensörü değeri: %r", gas)
-            continue
+        ####TAM BURAYA
+        if gas - old_val > gaz_sinir:
+            gaz = True
+        else:
+            gaz = False
+
+        old_val = gas
+
 
         dashboard.durum["temp"] = temp
-        dashboard.gaz_kontrol(gas)
+        dashboard.gaz_kontrol(gaz)
         if debug:
-            print(f"Temp: {temp}, Gas: {'VAR' if gas else 'YOK'}")
+            print(f"Temp: {temp}, Gas: {'VAR' if gaz else 'YOK'}")
 
 if __name__ == "__main__":
     logging.getLogger("werkzeug").setLevel(logging.WARNING)

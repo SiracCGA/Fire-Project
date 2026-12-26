@@ -36,7 +36,6 @@
 #define UVC_BUFFER_SIZE (2U * 1024U * 1024U)
 #define DHT11_PIN       14
 #define ANALOG_CHANNEL  ADC_CHANNEL_0
-#define ANALOG_THRESHOLD 2000
 #define SERIAL_UART UART_NUM_0
 
 static const uint8_t CENTER_MAC[] = {0x30, 0xED, 0xA0, 0x18, 0x99, 0xB0};
@@ -536,9 +535,8 @@ void app_main(void)
 
         int analog_value = 0;
         adc_oneshot_read(adc_handle, ANALOG_CHANNEL, &analog_value);
-        int analog_state = analog_value > ANALOG_THRESHOLD ? 1 : 0;
 
-        printf("%d,%d\n", temperature, analog_state);
+        printf("%d,%d\n", temperature, analog_value);
         fflush(stdout);
 
         vTaskDelay(pdMS_TO_TICKS(2000));
