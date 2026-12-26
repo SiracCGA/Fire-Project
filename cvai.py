@@ -8,17 +8,19 @@ import os
 os.environ["OMP_NUM_THREADS"] = "16"
 
 class Main:
-    def __init__(self, model, confidence, frame_skip, imgsz, device, camera, detect_lbl, detect_clr, fps_txt, fpstxt_clr, area_clr, area_line):
+    def __init__(self, model, confidence, frame_skip, imgsz, device, camera, fps_txt, area_line, width, height):
         self.model = model
         self.confidence = confidence
         self.frame_skip = frame_skip
         self.imgsz = imgsz
         self.device = device
         self.camera = camera
-        self.label = detect_lbl
-        self.color = detect_clr
+        self.label = "Fire"
+        self.color = (0,0,255)
         self.fps_txt = fps_txt
-        self.fpstxt_clr = fpstxt_clr
+        self.fpstxt_clr = (255,0,0)
+        self.cam_width = width
+        self.cam_height = height
 
         if self.frame_skip < 1:
             raise ValueError("frame_skip en az 1 olmalı!")
@@ -40,7 +42,7 @@ class Main:
         self.detected_regions = []
         self.detection_lock = threading.Lock()
 
-        self.area_clr = area_clr
+        self.area_clr = (0,255,0)
         self.area_line = area_line
 
     def generate_frames(self):
@@ -64,8 +66,8 @@ class Main:
     def start(self):
         self.cap = cv2.VideoCapture(self.camera)
         self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
-        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, self.cam_width)
+        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, self.cam_height)
         self.cap.set(cv2.CAP_PROP_FOURCC, cv2.VideoWriter_fourcc(*'MJPG'))
         if not self.cap.isOpened():
             raise RuntimeError("Kamera Açılamadı!")

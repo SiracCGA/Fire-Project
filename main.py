@@ -1,12 +1,27 @@
-"""====Ayarlar:===="""
-confidence = 0.02
-frame_skip = 2
-show_fps = True
+"""========Ayarlar:========"""
+
+"""Kamera ayarları"""
 camera = 0#"/dev/video2"
-debug = False
+cam_width = 640
+cam_height = 480
+
+"""Model ayarları"""
+imgsz = 640
+confidence = 0.5
+frame_skip = 2
+device = "cuda" #cuda | cpu
+
+"""ESP32 ayarları"""
 port = "/dev/ttyACM0"
 ser_conn = False
-"""================"""
+
+"""Debug ayarları"""
+debug = False
+show_fps = True
+
+"""========================"""
+
+import subprocess
 
 import dashboard
 from flask import Flask, Response
@@ -19,16 +34,32 @@ import serial
 import cmd
 from ultralytics import YOLO
 from collections import deque
+import os
 
-#model = YOLO("models/new/best_openvino_model")
-model = YOLO("models/new/best.pt")
+if device == "cuda":
+    model = YOLO("models/new/best.pt")
+elif device == "cpu":
+    model = YOLO("models/new/best_openvino_model")
+
 
 app = Flask(__name__)
 app.register_blueprint(dashboard.bp)
-cvaim = cvai.Main(model, confidence, frame_skip, 320, "cuda", camera, "Fire", (0,0,255), show_fps, (255,0,0), (0,255,0), True)
+cvaim = cvai.Main(model, confidence, frame_skip, imgsz, device, camera, show_fps, True, cam_width, cam_height)
 
 if ser_conn:
-    m_esp = serial.Serial(port=port, baudrate=115200, timeout=1)
+    try:
+        m_esp = serial.Serial(port=port, baudrate=115200, timeout=1)
+    except:
+        try:
+            subprocess.run(f"sudo chmod a+rw {port}", shell=True)
+            m_esp = serial.Serial(port=port, baudrate=115200, timeout=1)
+        except Exception as e:
+            if debug:
+                print(f"ESP32 bağlantısı kurulamadı: {e}")
+            dashboard.log("error", f"ESP32 bağlantısı kurulamadı: {e}")
+            ser_conn = False
+
+
 
 @app.route("/video")
 def video():
@@ -48,7 +79,6 @@ def dash_th():
         try:
             sonuc = cmd.komut_calistir(komut["value"])
             dashboard.sonuclar[komut_id] = sonuc
-
         except Exception as e:
             dashboard.sonuclar[komut_id] = {
                 "error": str(e)
@@ -202,5 +232,7 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         cvaim.stop()
         dash_t.join()
+        detect_t.join()
+        serial_t.join()
         if ser_conn:
             m_esp.close()
