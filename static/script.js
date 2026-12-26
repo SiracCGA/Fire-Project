@@ -80,6 +80,38 @@ document.addEventListener('DOMContentLoaded', () => {
     ustBarGuncelle();
     setInterval(ustBarGuncelle, 1000);
 
+    const fullscreenButton = $('fullscreenButton');
+    const fullscreenButtonText = $('fullscreenButtonText');
+
+    function tamEkranDurumuGuncelle() {
+        const aktif = Boolean(document.fullscreenElement);
+        if (fullscreenButtonText) {
+            fullscreenButtonText.textContent = aktif ? 'Tam Ekrandan Çık' : 'Tam Ekran';
+        }
+        if (fullscreenButton) {
+            fullscreenButton.title = aktif ? 'Tam ekrandan çık' : 'Tam ekrana geç';
+            fullscreenButton.setAttribute('aria-label', aktif ? 'Tam ekrandan çık' : 'Tam ekrana geç');
+            fullscreenButton.classList.toggle('active', aktif);
+        }
+    }
+
+    if (fullscreenButton) {
+        fullscreenButton.addEventListener('click', async () => {
+            try {
+                if (document.fullscreenElement) {
+                    await document.exitFullscreen();
+                } else {
+                    await document.documentElement.requestFullscreen();
+                }
+            } catch (hata) {
+                logEkle('warning', 'Tam ekran modu başlatılamadı.');
+            }
+        });
+    }
+
+    document.addEventListener('fullscreenchange', tamEkranDurumuGuncelle);
+    tamEkranDurumuGuncelle();
+
     function baglantiDurumuGoster(bagli) {
         if (el.statusBar) el.statusBar.classList.toggle('offline', !bagli);
         yaz(el.statusActive, bagli ? 'Sistem Aktif' : 'Bağlantı Yok');

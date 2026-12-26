@@ -1,11 +1,11 @@
 """====Ayarlar:===="""
-confidence = 0.05
+confidence = 0.02
 frame_skip = 2
 show_fps = True
-camera = "/dev/video2"
+camera = 0#"/dev/video2"
 debug = False
 port = "/dev/ttyACM0"
-ser_conn = True
+ser_conn = False
 """================"""
 
 import dashboard
@@ -21,7 +21,7 @@ from ultralytics import YOLO
 from collections import deque
 
 #model = YOLO("models/best_int8_openvino_model")
-model = YOLO("models/best.pt")
+model = YOLO("models/new/best.pt")
 
 app = Flask(__name__)
 app.register_blueprint(dashboard.bp)
@@ -122,9 +122,10 @@ def detect_th():
                     )
 
                 # Yeni yangın yönünü aktif et
-                m_esp.write(
-                    f"{confirmed},1\n".encode("utf-8")
-                )
+                if ser_conn:
+                    m_esp.write(
+                        f"{confirmed},1\n".encode("utf-8")
+                    )
 
                 active_region = confirmed
 
@@ -143,9 +144,10 @@ def detect_th():
                 # Aktif yangın algılamasını kapat
                 if active_region is not None:
                     dashboard.durum["alarm"] = False
-                    m_esp.write(
-                        f"{active_region},0\n".encode("utf-8")
-                    )
+                    if ser_conn:
+                        m_esp.write(
+                            f"{active_region},0\n".encode("utf-8")
+                        )
 
                     if debug:
                         print(f"{active_region} bölgesindeki yangın algılaması sona erdi!")
@@ -164,6 +166,7 @@ def detect_th():
 
 
 def serial_th():
+    time.sleep(2)  # ESP32'nin başlatılmasını bekle
     while cvaim.running and ser_conn:
         data = m_esp.readline().decode("utf-8").strip()
         if not data:
@@ -172,11 +175,12 @@ def serial_th():
         try:
             temp, gas = (int(value) for value in data.split(","))
         except ValueError:
-            logging.warning("Geçersiz sensör verisi: %r", data)
+            dashboard.log("warning", f"{data}")
             continue
 
         if gas not in (0, 1):
-            logging.warning("Geçersiz gaz sensörü değeri: %r", gas)
+            if debug:
+                logging.warning("Geçersiz gaz sensörü değeri: %r", gas)
             continue
 
         dashboard.durum["temp"] = temp
@@ -198,4 +202,5 @@ if __name__ == "__main__":
     except KeyboardInterrupt:
         cvaim.stop()
         dash_t.join()
-        m_esp.close()
+        if ser_conn:
+            m_esp.close()

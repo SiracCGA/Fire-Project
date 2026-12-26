@@ -173,8 +173,10 @@ def api_olaylar_temizle():
 
 
 
-# ---------- Tek başına çalıştırma ----------
-#if __name__ == "__main__":
-#    logging.getLogger("werkzeug").setLevel(logging.WARNING)   # her saniyelik istek terminali doldurmasın
-#    app = Flask(__name__)
-#    app.register_blueprint(bp)
+#
+#  ---------- Tek başına çalıştırma ----------
+if __name__ == "__main__":
+    logging.getLogger("werkzeug").setLevel(logging.WARNING)   # her saniyelik istek terminali doldurmasın
+    app = Flask(__name__)
+    app.register_blueprint(bp)
+    app.run(host="0.0.0.0", port=5000, threaded=True)

@@ -118,6 +118,48 @@ body {
     font-weight: bold;
 }
 
+.fullscreen-button {
+    height: 32px;
+    padding: 0 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    border: 1px solid rgba(255, 77, 77, 0.75);
+    background: rgba(34, 11, 18, 0.75);
+    color: #ffd9de;
+    border-radius: 4px;
+    font-family: 'Consolas', monospace;
+    font-size: 12px;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.fullscreen-button:hover {
+    background: rgba(122, 12, 28, 0.8);
+    border-color: #ff4d4d;
+    box-shadow: 0 0 8px rgba(255, 45, 74, 0.45);
+}
+
+.fullscreen-button:focus-visible {
+    outline: 2px solid #ff4d4d;
+    outline-offset: 2px;
+}
+
+.fullscreen-icon {
+    width: 13px;
+    height: 13px;
+    display: inline-block;
+    background:
+        linear-gradient(#ffd9de, #ffd9de) 0 0 / 4px 2px no-repeat,
+        linear-gradient(#ffd9de, #ffd9de) 0 0 / 2px 4px no-repeat,
+        linear-gradient(#ffd9de, #ffd9de) 100% 0 / 4px 2px no-repeat,
+        linear-gradient(#ffd9de, #ffd9de) 100% 0 / 2px 4px no-repeat,
+        linear-gradient(#ffd9de, #ffd9de) 0 100% / 4px 2px no-repeat,
+        linear-gradient(#ffd9de, #ffd9de) 0 100% / 2px 4px no-repeat,
+        linear-gradient(#ffd9de, #ffd9de) 100% 100% / 4px 2px no-repeat,
+        linear-gradient(#ffd9de, #ffd9de) 100% 100% / 2px 4px no-repeat;
+}
+
 
 /* ===== 3. ANA YERLEŞİM ===== */
 .top-container {

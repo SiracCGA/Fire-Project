@@ -132,23 +132,34 @@ class Main:
                     conf = float(box.conf[0])
                     x1, y1, x2, y2 = map(int, box.xyxy[0])
 
+                    cls = box.cls[0]
+
                     center_x = (x1 + x2) // 2
+                    color = 0
+                    if cls == 0:
+                        color = (0, 0, 255)  # Red for fire
+                        textt = "Fire"
+                        if center_x < region_1:
+                            detected_regions.add("LEFT")
 
-                    if center_x < region_1:
-                        detected_regions.add("LEFT")
+                        elif center_x < region_2:
+                            detected_regions.add("CENTER")
 
-                    elif center_x < region_2:
-                        detected_regions.add("CENTER")
-
+                        else:
+                            detected_regions.add("RIGHT")
+                    elif cls == 1:
+                        color = (255, 0, 0)  # Blue for smoke
+                        textt = "Smoke"
                     else:
-                        detected_regions.add("RIGHT")
+                        color = (0, 255, 0)  # Green for tree
+                        textt = "Tree"
 
-                    cv2.rectangle(frame_to_process, (x1, y1), (x2, y2), self.color, 2)
+                    cv2.rectangle(frame_to_process, (x1, y1), (x2, y2), color, 2)
 
-                    text = f"{self.label} %{conf*100:.0f}"
+                    text = f"{textt} %{conf*100:.0f}"
                     (w, h), _ = cv2.getTextSize(text, cv2.FONT_HERSHEY_SIMPLEX, 0.5, 1)
 
-                    cv2.rectangle(frame_to_process, (x1, y1-20), (x1+w, y1), self.color, -1)
+                    cv2.rectangle(frame_to_process, (x1, y1-20), (x1+w, y1), color, -1)
                     cv2.putText(frame_to_process, text, (x1, y1-5), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
 
             if self.area_line:
